@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ChipMaster | Чип-тюнинг и диагностика</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e31c25;
+            border-radius: 4px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        .header {
+            background: #0a0a0a;
+            border-bottom: 1px solid #1f1f1f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(10, 10, 10, 0.95);
+        }
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #e31c25;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #e31c25;
+        }
+        /* mobile menu */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem 0;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background: #e31c25;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #e31c25;
+            color: #e31c25;
+        }
+        .btn-outline:hover {
+            background: #e31c25;
+            color: white;
+        }
+        .btn:hover {
+            background: #b0171f;
+            transform: translateY(-2px);
+        }
+
+        /* sections */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .section-title span {
+            color: #e31c25;
+        }
+
+        /* hero */
+        .hero {
+            text-align: center;
+            padding: 100px 0 80px;
+        }
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: #bbb;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* services grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .service-card {
+            background: #111;
+            border-radius: 24px;
+            padding: 2rem;
+            transition: 0.2s;
+            border: 1px solid #1f1f1f;
+        }
+        .service-card:hover {
+            border-color: #e31c25;
+            transform: translateY(-5px);
+        }
+        .service-icon {
+            font-size: 2.5rem;
+            color: #e31c25;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .price {
+            color: #e31c25;
+            font-weight: 700;
+            margin: 1rem 0;
+            font-size: 1.3rem;
+        }
+
+        /* portfolio cards */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .portfolio-item {
+            background: #111;
+            border-radius: 24px;
+            padding: 1.5rem;
+            border-left: 3px solid #e31c25;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            font-weight: 600;
+        }
+        .stats span:first-child { color: #aaa; }
+        .stats span:last-child { color: #e31c25; }
+
+        /* reviews */
+        .reviews {
+            margin-top: 4rem;
+        }
+        .review-card {
+            background: #111;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        /* contact page */
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        .contact-card {
+            background: #111;
+            border-radius: 24px;
+            padding: 2rem;
+            text-align: center;
+            min-width: 240px;
+            flex: 1;
+        }
+        .contact-card i {
+            font-size: 2.5rem;
+            color: #e31c25;
+            margin-bottom: 1rem;
+        }
+        .contact-card a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .faq {
+            margin-top: 3rem;
+        }
+        .faq-item {
+            background: #111;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* footer */
+        .footer {
+            border-top: 1px solid #1f1f1f;
+            padding: 40px 0;
+            text-align: center;
+            color: #888;
+        }
+
+        /* CHAT BOT FLOATING */
+        .chat-button {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #e31c25;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(227,28,37,0.4);
+            z-index: 1000;
+            transition: 0.2s;
+        }
+        .chat-button i {
+            font-size: 28px;
+            color: white;
+        }
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 320px;
+            background: #111;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #2a2a2a;
+            z-index: 1001;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .chat-window.open {
+            display: flex;
+        }
+        .chat-header {
+            background: #e31c25;
+            padding: 12px 16px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        .chat-messages {
+            padding: 16px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .bot-msg {
+            background: #1e1e1e;
+            padding: 10px 12px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            align-self: flex-start;
+            max-width: 85%;
+        }
+        .user-msg {
+            background: #e31c25;
+            padding: 10px 12px;
+            border-radius: 18px;
+            align-self: flex-end;
+        }
+        .quick-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px;
+            border-top: 1px solid #2a2a2a;
+        }
+        .quick-btn {
+            background: #1f1f1f;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 30px;
+            color: white;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .quick-btn:hover {
+            background: #e31c25;
+        }
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        @media (max-width: 480px) {
+            .chat-window {
+                width: 280px;
+                right: 16px;
+                bottom: 85px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <div class="logo">CHIP<span>MASTER</span></div>
+                <div class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#" data-page="home">Главная</a></li>
+                    <li><a href="#" data-page="services">Услуги</a></li>
+                    <li><a href="#" data-page="portfolio">Портфолио</a></li>
+                    <li><a href="#" data-page="contact">Контакты</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- динамическое содержимое -->
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 ChipMaster — Чип-тюнинг и профессиональная диагностика</p>
+            <p style="margin-top: 10px;">
+                <a href="tel:+79376361888" style="color:#e31c25; text-decoration:none;">+7 (937) 636-18-88</a> 
+                | <a href="https://vk.com/id356357833" target="_blank" style="color:#e31c25; text-decoration:none;">VKontakte</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Chat Bot -->
+    <div class="chat-button" id="chatButton">
+        <i class="fas fa-comment-dots"></i>
+    </div>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <span><i class="fas fa-robot"></i> ChipBot</span>
+            <button class="close-chat" id="closeChatBtn">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="bot-msg">Привет! Я ChipBot 🤖<br>Напиши или выбери вопрос:<br>✔️ Цены<br>✔️ Время работы<br>✔️ Чип-тюнинг<br>✔️ Запись / контакты</div>
+        </div>
+        <div class="quick-btns" id="quickBtns">
+            <button class="quick-btn" data-msg="цены">💰 Цены</button>
+            <button class="quick-btn" data-msg="время работы">⏰ Время работы</button>
+            <button class="quick-btn" data-msg="чип-тюнинг">⚡ Чип-тюнинг</button>
+            <button class="quick-btn" data-msg="запись">📅 Записаться</button>
+            <button class="quick-btn" data-msg="контакты">📞 Контакты</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- SPA навигация без роутера ----------
+    const pages = {
+        home: `
+            <section class="hero">
+                <div class="container">
+                    <h1>Чип-тюнинг и <span>диагностика</span> <br> премиум-класса</h1>
+                    <p>Прирост мощности до 30%, экономия топлива, удаление экологических ограничений. Профессиональное оборудование и индивидуальный подход.</p>
+                    <div class="hero-buttons">
+                        <a href="#" data-page="services" class="btn">Наши услуги</a>
+                        <a href="https://vk.com/id356357833" target="_blank" class="btn btn-outline">Связаться в ВК</a>
+                    </div>
+                </div>
+            </section>
+            <section style="padding-top:0">
+                <div class="container">
+                    <h2 class="section-title">Почему <span>выбирают нас</span></h2>
+                    <div class="services-grid">
+                        <div class="service-card"><div class="service-icon"><i class="fas fa-microchip"></i></div><h3>Stage 1 / Stage 2</h3><p>Оптимальные прошивки для мощности и ресурса двигателя.</p></div>
+                        <div class="service-card"><div class="service-icon"><i class="fas fa-car-battery"></i></div><h3>Диагностика ECU</h3><p>Поиск ошибок, адаптации, глубокий анализ ЭБУ.</p></div>
+                        <div class="service-card"><div class="service-icon"><i class="fas fa-tachometer-alt"></i></div><h3>+30% крутящего момента</h3><p>Реальные цифры на стенде. Динамика и отзывчивость.</p></div>
+                    </div>
+                </div>
+            </section>
+            <section style="background:#0f0f0f">
+                <div class="container">
+                    <h2 class="section-title">Связаться <span>с мастером</span></h2>
+                    <div style="text-align:center; max-width:600px; margin:0 auto;">
+                        <p style="margin-bottom:1.5rem">Позвоните или напишите в ВК — ответим на все вопросы, подберем программу под ваш автомобиль.</p>
+                        <a href="tel:+79376361888" class="btn" style="margin-right:1rem"><i class="fas fa-phone-alt"></i> Позвонить</a>
+                        <a href="https://vk.com/id356357833" target="_blank" class="btn btn-outline"><i class="fab fa-vk"></i> VK</a>
+                    </div>
+                </div>
+            </section>
+        `,
+        services: `
+            <div class="container">
+                <h2 class="section-title">Наши <span>услуги</span></h2>
+                <div class="services-grid">
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-rocket"></i></div><h3>Stage 1 чип-тюнинг</h3><p>Прирост мощности до 25-30% без потери ресурса. Идеально для городской езды.</p><div class="price">от 7 000 ₽</div></div>
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-fire"></i></div><h3>Stage 2 (спорт)</h3><p>Для подготовленных авто: выпуск, интеркулер. Максимальная отдача.</p><div class="price">от 12 000 ₽</div></div>
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-diagnoses"></i></div><h3>Компьютерная диагностика</h3><p>Считывание ошибок, датчики, адаптации, проверка всех блоков.</p><div class="price">1 500 ₽</div></div>
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-ban"></i></div><h3>Удаление EGR / DPF / AdBlue</h3><p>Экологические системы отключаются программно без вреда для мотора.</p><div class="price">от 5 000 ₽</div></div>
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-gas-pump"></i></div><h3>Эко-тюнинг</h3><p>Снижение расхода топлива до 15%, плавная тяга.</p><div class="price">от 6 000 ₽</div></div>
+                    <div class="service-card"><div class="service-icon"><i class="fas fa-tachometer-alt"></i></div><h3>DSG / АКПП тюнинг</h3><p>Быстрые переключения, устранение задержек.</p><div class="price">от 8 000 ₽</div></div>
+                </div>
+                <div style="margin-top:3rem; text-align:center;">
+                    <a href="https://vk.com/id356357833" target="_blank" class="btn">Получить консультацию в ВК</a>
+                </div>
+            </div>
+        `,
+        portfolio: `
+            <div class="container">
+                <h2 class="section-title">Наши <span>работы</span></h2>
+                <div class="portfolio-grid">
+                    <div class="portfolio-item"><h3>BMW 330d (E90)</h3><div class="stats"><span>Было: 231 л.с.</span><span>Стало: 285 л.с.</span></div><div class="stats"><span>Крутящий момент: 520 → 620 Нм</span></div><p>Stage 1 + удаление DPF. Расход снижен на 1.2л.</p></div>
+                    <div class="portfolio-item"><h3>Audi A4 2.0 TFSI</h3><div class="stats"><span>Было: 211 л.с.</span><span>Стало: 265 л.с.</span></div><div class="stats"><span>Крутящий момент: 350 → 420 Нм</span></div><p>Чип-тюнинг Stage 1, отклик педали улучшен.</p></div>
+                    <div class="portfolio-item"><h3>Kia Sportage 2.0 CRDi</h3><div class="stats"><span>Было: 185 л.с.</span><span>Стало: 220 л.с.</span></div><div class="stats"><span>Экономия топлива: 7.8 → 6.5 л/100км</span></div><p>Удаление EGR + оптимизация турбины.</p></div>
+                </div>
+                <div class="reviews">
+                    <h3 class="section-title" style="font-size:1.8rem">Отзывы <span>клиентов</span></h3>
+                    <div class="review-card"><i class="fas fa-quote-left" style="color:#e31c25"></i><p>«Отличный специалист! После Stage 1 машина поехала совершенно иначе, при этом расход упал. Очень доволен!» — Алексей, VW Passat</p></div>
+                    <div class="review-card"><i class="fas fa-quote-left" style="color:#e31c25"></i><p>«Быстрая диагностика, нашел скрытую ошибку датчика. Спасибо за честность и качество.» — Дмитрий, Ford Focus</p></div>
+                    <div class="review-card"><i class="fas fa-quote-left" style="color:#e31c25"></i><p>«Удалил DPF на BMW X5. Проблем с сажевым фильтром больше нет, машина довольна.» — Артем</p></div>
+                </div>
+            </div>
+        `,
+        contact: `
+            <div class="container">
+                <h2 class="section-title">Контакты</h2>
+                <div class="contact-info">
+                    <div class="contact-card"><i class="fas fa-phone-alt"></i><h3>Телефон</h3><a href="tel:+79376361888">+7 (937) 636-18-88</a><p style="margin-top:0.5rem">Звонок, WhatsApp, Telegram</p></div>
+                    <div class="contact-card"><i class="fab fa-vk"></i><h3>ВКонтакте</h3><a href="https://vk.com/id356357833" target="_blank">vk.com/id356357833</a><p>Быстрая связь, примеры работ, онлайн-чат</p></div>
+                </div>
+                <div class="faq">
+                    <h3 class="section-title" style="font-size:1.8rem">Часто задаваемые <span>вопросы</span></h3>
+                    <div class="faq-item"><div class="faq-question">❓ Как проходит чип-тюнинг?</div><div>Через OBD2 разъем или выпайкой. Весь процесс занимает 2-4 часа. Вы получаете файл прошивки под ваш стиль вождения.</div></div>
+                    <div class="faq-item"><div class="faq-question">❓ Не снизится ли ресурс двигателя?</div><div>При грамотном подходе ресурс не страдает. Мы работаем в безопасных пределах, учитывая состояние авто.</div></div>
+                    <div class="faq-item"><div class="faq-question">❓ Как записаться?</div><div>Позвоните по телефону +7 (937) 636-18-88 или напишите в ВК — согласуем удобное время.</div></div>
+                    <div class="faq-item"><div class="faq-question">❓ Есть ли гарантия?</div><div>Да, предоставляем гарантию на услуги 12 месяцев. Также бесплатная корректировка прошивки при необходимости.</div></div>
+                </div>
+            </div>
+        `
+    };
+
+    let currentPage = 'home';
+
+    function renderPage(page) {
+        currentPage = page;
+        const contentDiv = document.getElementById('main-content');
+        if(contentDiv) contentDiv.innerHTML = pages[page] || pages.home;
+        // update active class in nav
+        const links = document.querySelectorAll('.nav-links a');
+        links.forEach(link => {
+            const pageAttr = link.getAttribute('data-page');
+            if(pageAttr === page) link.classList.add('active');
+            else link.classList.remove('active');
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ---- Чат-бот логика с ответами, перенаправление в ВК и телефон ----
+    const chatMessagesDiv = document.getElementById('chatMessages');
+    const chatWindow = document.getElementById('chatWindow');
+    const chatButton = document.getElementById('chatButton');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+
+    function addBotMessage(text, isHtml = false) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'bot-msg';
+        if(isHtml) msgDiv.innerHTML = text;
+        else msgDiv.innerText = text;
+        chatMessagesDiv.appendChild(msgDiv);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+
+    function addUserMessage(text) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = 'user-msg';
+        msgDiv.innerText = text;
+        chatMessagesDiv.appendChild(msgDiv);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+
+    function botResponseHandler(userInput) {
+        const input = userInput.toLowerCase();
+        if(input.includes('цен') || input.includes('стоим') || input === 'цены') {
+            addBotMessage("💸 Цены на услуги:\n• Stage 1: от 7000₽\n• Stage 2: от 12000₽\n• Диагностика: 1500₽\n• Удаление EGR/DPF: от 5000₽\nПолный прайс уточняйте в ВК или по телефону.");
+        } 
+        else if(input.includes('время') || input.includes('график') || input === 'время работы') {
+            addBotMessage("⏰ Мы работаем ежедневно с 10:00 до 20:00. Возможен выезд в удобное время. Запись по телефону +7 (937) 636-18-88.");
+        }
+        else if(input.includes('чип-тюнинг') || input.includes('stage') || input === 'чип-тюнинг') {
+            addBotMessage("⚡ Чип-тюнинг увеличивает мощность, крутящий момент, убирает провалы. Подбираем индивидуальные настройки под ваши задачи. Для записи позвоните или перейдите в ВК.");
+        }
+        else if(input.includes('запис') || input === 'запись') {
+            addBotMessage("📅 Для записи позвоните по номеру +7 (937) 636-18-88 или напишите в ВК: https://vk.com/id356357833. Оперативно подберем время!");
+            // предложить прямые кнопки
+        }
+        else if(input.includes('контакт') || input === 'контакты') {
+            addBotMessage("📞 Связаться со мной: телефон +7 (937) 636-18-88 (звонок/WhatsApp) либо перейти в ВК: https://vk.com/id356357833", true);
+        }
+        else {
+            addBotMessage("Я — ChipBot 🤖. Напишите: цены, время работы, чип-тюнинг, запись. Или свяжитесь напрямую через кнопки ниже 👇");
+        }
+        // дополнительный быстрый доступ к контактам
+        const contactRow = document.createElement('div');
+        contactRow.style.display = 'flex';
+        contactRow.style.gap = '8px';
+        contactRow.style.marginTop = '6px';
+        const vkBtn = document.createElement('button');
+        vkBtn.innerText = '📱 VK';
+        vkBtn.style.background = '#2a6bb0';
+        vkBtn.style.border = 'none';
+        vkBtn.style.padding = '6px 12px';
+        vkBtn.style.borderRadius = '20px';
+        vkBtn.style.color = 'white';
+        vkBtn.style.cursor = 'pointer';
+        vkBtn.onclick = () => { window.open('https://vk.com/id356357833', '_blank'); };
+        const callBtn = document.createElement('button');
+        callBtn.innerText = '📞 Позвонить';
+        callBtn.style.background = '#e31c25';
+        callBtn.style.border = 'none';
+        callBtn.style.padding = '6px 12px';
+        callBtn.style.borderRadius = '20px';
+        callBtn.style.color = 'white';
+        callBtn.style.cursor = 'pointer';
+        callBtn.onclick = () => { window.location.href = 'tel:+79376361888'; };
+        contactRow.appendChild(vkBtn);
+        contactRow.appendChild(callBtn);
+        chatMessagesDiv.appendChild(contactRow);
+        chatMessagesDiv.scrollTop = chatMessagesDiv.scrollHeight;
+    }
+
+    function sendUserMessage(message) {
+        addUserMessage(message);
+        setTimeout(() => botResponseHandler(message), 400);
+    }
+
+    // кнопки быстрые ответы
+    document.getElementById('quickBtns').addEventListener('click', (e) => {
+        if(e.target.classList.contains('quick-btn')) {
+            const msg = e.target.getAttribute('data-msg');
+            sendUserMessage(msg);
+        }
+    });
+
+    chatButton.addEventListener('click', () => {
+        chatWindow.classList.toggle('open');
+    });
+    closeChatBtn.addEventListener('click', () => {
+        chatWindow.classList.remove('open');
+    });
+
+    // инициализация навигации + мобильное меню
+    document.addEventListener('DOMContentLoaded', () => {
+        renderPage('home');
+        const navContainer = document.getElementById('navLinks');
+        if(navContainer) {
+            navContainer.addEventListener('click', (e) => {
+                const link = e.target.closest('a');
+                if(link && link.getAttribute('data-page')) {
+                    e.preventDefault();
+                    const page = link.getAttribute('data-page');
+                    renderPage(page);
+                    // закрыть мобильное меню
+                    const menu = document.getElementById('navLinks');
+                    if(menu.classList.contains('show')) menu.classList.remove('show');
+                }
+            });
+        }
+        const menuToggle = document.getElementById('menuToggle');
+        if(menuToggle){
+            menuToggle.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.toggle('show');
+            });
+        }
+        // глобальные клики по ссылкам с data-page (в hero и т.д)
+        document.body.addEventListener('click', (e) => {
+            const targetLink = e.target.closest('[data-page]');
+            if(targetLink && targetLink.getAttribute('data-page')) {
+                e.preventDefault();
+                const pg = targetLink.getAttribute('data-page');
+                if(pg) renderPage(pg);
+            }
+        });
+    });
+</script>
+</body>
+</html>
